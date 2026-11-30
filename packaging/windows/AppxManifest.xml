@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 尔雅 MSIX 清单模板：packaging/windows/msix.ps1 替换 __…__ 占位符后写入包根。
+         Identity 必须与 Partner Center 保留应用名后给出的 Package/Identity 完全一致。 -->
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  IgnorableNamespaces="uap rescap">
+
+  <Identity Name="__IDENTITY_NAME__" Publisher="__PUBLISHER__" Version="__VERSION__" ProcessorArchitecture="x64" />
+
+  <Properties>
+    <DisplayName>尔雅 Erya</DisplayName>
+    <PublisherDisplayName>__PUBLISHER_DISPLAY_NAME__</PublisherDisplayName>
+    <Description>RIME 输入法可视化配置工具</Description>
+    <Logo>Assets\StoreLogo.png</Logo>
+  </Properties>
+
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.17763.0" MaxVersionTested="10.0.22621.0" />
+    <!-- 仅当产物里的原生二进制确实导入 VC 运行库时，由 msix.ps1 填入 -->
+    __VCLIBS_DEPENDENCY__
+  </Dependencies>
+
+  <Resources>
+    <Resource Language="zh-Hans" />
+    <Resource Language="en-US" />
+  </Resources>
+
+  <Capabilities>
+    <!-- Win32 全信任应用；unvirtualizedResources 取消 AppData 重定向——
+         尔雅写的 %APPDATA%\Rime 要被不在包内的小狼毫读到，没有它商店版会静默失效。
+         属受限能力，每次提交需在认证说明里写明理由。 -->
+    <rescap:Capability Name="runFullTrust" />
+    <rescap:Capability Name="unvirtualizedResources" />
+  </Capabilities>
+
+  <Applications>
+    <Application Id="Erya" Executable="Erya.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements
+        DisplayName="尔雅 Erya"
+        Description="RIME 输入法可视化配置工具"
+        BackgroundColor="transparent"
+        Square150x150Logo="Assets\Square150x150Logo.png"
+        Square44x44Logo="Assets\Square44x44Logo.png" />
+    </Application>
+  </Applications>
+</Package>

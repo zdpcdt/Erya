@@ -22,6 +22,7 @@
 | 打 zip 发布包 | `pwsh packaging/publish.ps1 -Rid osx-arm64 [-Aot \| -SingleFile]`（RID：`win-x64` `linux-x64` `linux-arm64` `osx-x64` `osx-arm64`） |
 | Linux 三件套（tar.gz / AppImage / deb） | `bash packaging/linux/dist.sh linux-x64` |
 | macOS DMG | `bash packaging/macos/dmg.sh artifacts/publish/osx_arm64`（需先 publish） |
+| 微软商店 MSIX | `pwsh packaging/windows/msix.ps1 -IdentityName <Name> -Publisher "<Publisher DN>" [-Aot \| -SingleFile]`（仅 Windows，需 Windows SDK） |
 
 - Native AOT **不能交叉编译**，每个 RID 必须在对应系统上构建；`-Aot` 与 `-SingleFile` 互斥。
 - Linux/macOS 上打包依赖 `zip` CLI（PowerShell 的 `Compress-Archive` 会丢可执行位）。

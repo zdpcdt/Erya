@@ -155,5 +155,6 @@ RIME 的铁律：发行版 base 文件（`default.yaml` / `squirrel.yaml` / `wea
 - `packaging/publish.ps1`：一次一个「平台 × AOT/非 AOT」组合，产出 `dist/Erya_<版本>_<平台>[_aot].zip`；版本默认读 `src/Erya/Erya.csproj` 的 `<Version>`；Linux/macOS 用 `zip` CLI 保可执行位；AOT 分支剔除调试符号（`.pdb` / `.dSYM` / Linux `.dbg`）。
 - `packaging/linux/dist.sh`：Linux 三件套（tar.gz + AppImage + deb）一次产出。
 - `packaging/macos/dmg.sh`：对既有 publish 产物组装 DMG（icns、Applications 别名、背景图、预生成 DS_Store 摆位）。
+- `packaging/windows/msix.ps1` + `AppxManifest.xml`：微软商店用的 MSIX。复用 `publish.ps1` 的产物，贴入从 `packaging/parcel/app-icon.png` 派生的磁贴位图、渲染清单占位符（Identity 取自 Partner Center，版本四段 = csproj `<Version>` + `-Revision`），`makepri` / `makeappx` 打包，可选 `signtool` 签名（商店会重签，签名只为本机安装测试）。清单声明受限能力 `unvirtualizedResources`：MSIX 默认把 `%APPDATA%` 写入重定向到包私有目录，而尔雅写的 `%APPDATA%\Rime` 必须被包外的小狼毫读到。
 - CI：`test.yml`（push/PR，三平台 `dotnet test` 两个套件）、`package.yml`（手动触发，按平台 × 模式矩阵打包上传）、`release.yml`（手动填 `release_tag`，跑全部产物并创建 GitHub Release）。
 - Native AOT 不可交叉编译；裁剪注意 `src/Erya/aot-roots.xml`（见 AGENTS.md 的 AOT 一节）。
