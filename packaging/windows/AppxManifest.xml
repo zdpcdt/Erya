@@ -28,11 +28,10 @@
   </Resources>
 
   <Capabilities>
-    <!-- Win32 全信任应用；unvirtualizedResources 取消 AppData 重定向——
-         尔雅写的 %APPDATA%\Rime 要被不在包内的小狼毫读到，没有它商店版会静默失效。
-         属受限能力，每次提交需在认证说明里写明理由。 -->
+    <!-- Win32 全信任应用。
+         注意：没有 unvirtualizedResources（商店审核已拒绝），%APPDATA%\Rime 的写入会被重定向到
+         包私有目录，不在包内的小狼毫读不到——商店版改配置、部署、备份恢复都不生效，只读。 -->
     <rescap:Capability Name="runFullTrust" />
-    <rescap:Capability Name="unvirtualizedResources" />
   </Capabilities>
 
   <Applications>
