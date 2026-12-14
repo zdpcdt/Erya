@@ -65,9 +65,9 @@ Grab a self-contained build from [Releases](https://github.com/zdpcdt/Erya/relea
 
 | Platform | File | Notes |
 |---|---|---|
-| Windows x64 | `Erya_0.1.1_win_x64.zip` (also an `_aot` variant — smaller, faster startup) | unzip and run |
-| macOS arm64 | `Erya_0.1.1_osx_arm64.dmg` (drag into Applications), `.zip` | unsigned/unnotarized: `xattr -cr` first |
-| Linux x64 | `Erya_0.1.1_linux_x64.zip` | unzip and `./Erya`, or use a bundle below |
+| Windows x64 | `Erya_0.1.2_win_x64.zip` (also an `_aot` variant — smaller, faster startup) | unzip and run |
+| macOS arm64 | `Erya_0.1.2_osx_arm64.dmg` (drag into Applications), `.zip` | unsigned/unnotarized: `xattr -cr` first |
+| Linux x64 | `Erya_0.1.2_linux_x64.zip` | unzip and `./Erya`, or use a bundle below |
 
 Linux also ships three bundle formats: `tar.gz` (user-level `install.sh`), `AppImage` (portable), `deb` (`sudo apt install`).
 
